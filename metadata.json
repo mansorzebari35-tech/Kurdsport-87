@@ -1,0 +1,6 @@
+{
+  "name": "کورد سپۆرت | KurdSport",
+  "description": "ئەپڵیکەیشنی ئەنجامی ڕاستەوخۆی تۆپی پێ، پەخشی زیندوو، هەواڵ، کورتکراوە، ڕیزبەندی و ئاماری یاریزانان بە زمانی کوردیی ناوەندی.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

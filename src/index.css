@@ -1,0 +1,247 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Vazirmatn", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  --color-pitch-950: #070b09;
+  --color-pitch-900: #0f1613;
+  --color-pitch-850: #141e19;
+  --color-pitch-800: #1d2b24;
+  --color-kurd-emerald: #10b981;
+  --color-kurd-gold: #f59e0b;
+}
+
+:root {
+  color-scheme: light;
+  font-family: "Vazirmatn", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: "Vazirmatn", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:not(:disabled),
+  a[href],
+  select,
+  [role="button"] {
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:active:not(:disabled) {
+    transform: scale(0.975);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth GPU-composited RTL Breaking News Marquee */
+@keyframes kurd-marquee-rtl {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+.animate-marquee-rtl {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: kurd-marquee-rtl 38s linear infinite;
+}
+
+.animate-marquee-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-rtl {
+    animation: none;
+  }
+}
+
+/* Hide scrollbars cleanly on horizontal chip scrollers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Subtle live pitch pulse for ball & active event marker */
+@keyframes pitch-ball-glow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.65);
+    opacity: 0.15;
+  }
+}
+
+.animate-ball-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pitch-ball-glow 1.8s ease-in-out infinite;
+}
+
+/* Signature KurdSport card highlight */
+.hero-pitch-gradient {
+  background: radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.22), transparent 55%),
+              radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.16), transparent 55%),
+              linear-gradient(135deg, #0d1a14 0%, #0a120e 55%, #121a12 100%);
+}
+
+/* Fast GPU-composited match card stagger & entrance */
+@keyframes ks-card-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.ks-card-enter {
+  animation: ks-card-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+/* Crisp modal/sheet pop-in */
+@keyframes ks-modal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.ks-modal-enter {
+  animation: ks-modal-in 210ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Fast smooth panel switch inside modals & tabs */
+@keyframes ks-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ks-panel-enter {
+  animation: ks-panel-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Live indicator pulse (reserved strictly for active live matches) */
+@keyframes ks-live-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  75%, 100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.ks-live-ring {
+  animation: ks-live-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* GPU-composited skeleton shimmer */
+@keyframes ks-shimmer-slide {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.ks-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.ks-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transform: translate3d(100%, 0, 0);
+  animation: ks-shimmer-slide 1.15s ease-in-out infinite;
+}
+
+.dark .ks-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(16, 185, 129, 0.08) 50%,
+    transparent 100%
+  );
+}
+
+/* Tactile fast card interaction */
+.ks-match-card {
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 180ms ease;
+}
+
+@media (hover: hover) {
+  .ks-match-card:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+.ks-match-card:active {
+  transform: translate3d(0, 0, 0) scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ks-card-enter,
+  .ks-modal-enter,
+  .ks-panel-enter,
+  .ks-live-ring,
+  .ks-shimmer::after {
+    animation: none !important;
+  }
+  .ks-match-card {
+    transition: none !important;
+  }
+  .ks-match-card:hover,
+  .ks-match-card:active {
+    transform: none !important;
+  }
+}
